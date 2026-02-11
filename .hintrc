@@ -3,12 +3,11 @@
     "development"
   ],
   "hints": {
-    "axe/structure": [
+    "axe/forms": [
       "default",
       {
-        "list": "off"
+        "select-name": "off"
       }
-    ],
-    "typescript-config/is-valid": "off"
+    ]
   }
 }

@@ -1,9 +1,14 @@
 <app-nav />
 
 <div
-  [class.mt-24]="router.url !== '/'"
+  [class.mt-20]="router.url !== '/'"
+  [class.sm:mt-24]="router.url !== '/'"
+  [class.md:mt-24]="router.url !== '/'"
   [class.container]="router.url !== '/'"
   [class.mx-auto]="router.url !== '/'"
+  [class.px-2]="router.url !== '/'"
+  [class.sm:px-4]="router.url !== '/'"
+  [class.md:px-6]="router.url !== '/'"
 >
   <router-outlet />
 </div>

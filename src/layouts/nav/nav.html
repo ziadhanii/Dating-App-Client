@@ -19,31 +19,20 @@
           />
         </svg>
 
-        <h3 class="text-lg md:text-2xl font-semibold uppercase hidden sm:block">Dating app</h3>
-        <h3 class="text-lg md:text-2xl font-semibold text-white uppercase sm:hidden">DA</h3>
+        <h3 class="text-lg md:text-2xl font-semibold uppercase hidden sm:block">Link Up</h3>
+        <h3 class="text-lg md:text-2xl font-semibold text-white uppercase sm:hidden">LU</h3>
       </a>
     </div>
 
     <!-- Desktop Navigation -->
     <nav class="hidden lg:flex gap-3 my-2 uppercase text-lg text-white">
-      <a
-        class="hover:text-primary cursor-pointer"
-        routerLink="/matches"
-        routerLinkActive="text-accent"
-        >Matches</a
-      >
-      <a
-        class="hover:text-primary cursor-pointer"
-        routerLink="/lists"
-        routerLinkActive="text-accent"
-        >Lists</a
-      >
-      <a
-        class="hover:text-primary cursor-pointer"
-        routerLink="/messages"
-        routerLinkActive="text-accent"
-        >Messages</a
-      >
+      @if (accountService.currentUser()) {
+        <a routerLink="/matches" routerLinkActive="text-accent"> Matches </a>
+
+        <a routerLink="/lists" routerLinkActive="text-accent"> Lists </a>
+
+        <a routerLink="/messages" routerLinkActive="text-accent"> Messages </a>
+      }
     </nav>
 
     <!-- Right Side Content -->

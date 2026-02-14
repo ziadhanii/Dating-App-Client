@@ -1,35 +1,55 @@
-<div class="card bg-base-100 w-1/2 mx-auto flex flex-col p-6 rounded-lg shadow-lg">
-  <div class="card-title justify-center text-3xl text-primary">Sign up</div>
+<div
+  class="card bg-base-100 w-full sm:w-11/12 md:w-3/4 lg:w-2/3 xl:w-1/2 mx-auto flex flex-col p-4 sm:p-6 md:p-8 rounded-lg shadow-lg"
+>
+  <div class="card-title justify-center text-2xl sm:text-3xl md:text-4xl text-primary mb-2 sm:mb-4">
+    Sign up
+  </div>
 
-  <div class="card-body w-full">
-    <form #registerForm="ngForm" class="flex flex-col gap-4 w-full" (ngSubmit)="register()">
-      <input
-        type="text"
-        placeholder="Email"
-        class="input input-bordered w-full"
-        name="email"
-        [(ngModel)]="creds.email"
-        required
-      />
+  <div class="card-body w-full p-0 sm:p-2">
+    <form
+      #registerForm="ngForm"
+      class="flex flex-col gap-3 sm:gap-4 w-full"
+      (ngSubmit)="register()"
+    >
       <input
         type="text"
         placeholder="Display Name"
-        class="input input-bordered w-full"
+        class="input input-bordered w-full text-sm sm:text-base"
         name="displayName"
         [(ngModel)]="creds.displayName"
         required
+        autocomplete="name"
       />
+
+      <input
+        type="email"
+        placeholder="Email"
+        class="input input-bordered w-full text-sm sm:text-base"
+        name="email"
+        [(ngModel)]="creds.email"
+        required
+        autocomplete="email"
+      />
+
       <input
         type="password"
         placeholder="Password"
-        class="input input-bordered w-full"
+        class="input input-bordered w-full text-sm sm:text-base"
         name="password"
         [(ngModel)]="creds.password"
         required
+        minlength="6"
+        autocomplete="new-password"
       />
-      <div class="flex gap-4 justify-end">
-        <button type="button" class="btn btn-ghost" (click)="cancel()">Cancel</button>
-        <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid">
+      <div class="flex flex-col-reverse sm:flex-row gap-2 sm:gap-4 justify-end mt-2 sm:mt-4">
+        <button type="button" class="btn btn-ghost w-full sm:w-auto" (click)="cancel()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary w-full sm:w-auto"
+          [disabled]="registerForm.invalid"
+        >
           Register
         </button>
       </div>

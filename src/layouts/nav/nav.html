@@ -27,12 +27,13 @@
     <!-- Desktop Navigation -->
     <nav class="hidden lg:flex gap-3 my-2 uppercase text-lg text-white">
       @if (accountService.currentUser()) {
-        <a routerLink="/matches" routerLinkActive="text-accent"> Matches </a>
+        <a routerLink="/members" routerLinkActive="text-accent"> Matches </a>
 
         <a routerLink="/lists" routerLinkActive="text-accent"> Lists </a>
 
         <a routerLink="/messages" routerLinkActive="text-accent"> Messages </a>
       }
+      <a routerLink="/errors" routerLinkActive="text-accent">Errors </a>
     </nav>
 
     <!-- Right Side Content -->
@@ -109,7 +110,7 @@
       <nav class="flex flex-col p-4 gap-3 uppercase text-lg text-white">
         <a
           class="hover:text-primary cursor-pointer py-2 border-b border-gray-700"
-          routerLink="/matches"
+          routerLink="/members"
           >Matches</a
         >
         <a

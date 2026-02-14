@@ -1,0 +1,35 @@
+<div
+  class="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 pt-6 sm:pt-8 md:pt-10 px-3 sm:px-4"
+>
+  <button class="btn btn-neutral btn-sm sm:btn-md" (click)="get500Error()">Test 500</button>
+
+  <button class="btn btn-accent btn-sm sm:btn-md" (click)="get400Error()">Test 400</button>
+
+  <button class="btn btn-secondary btn-sm sm:btn-md" (click)="get401Error()">Test 401</button>
+
+  <button class="btn btn-success btn-sm sm:btn-md" (click)="get404Error()">Test 404</button>
+
+  <button class="btn btn-info btn-sm sm:btn-md" (click)="get400ValidationError()">
+    Validation Error
+  </button>
+</div>
+
+@if (validationErrors().length > 0) {
+  <div
+    class="card bg-base-100 mt-4 sm:mt-6 md:mt-8 rounded-xl sm:rounded-2xl w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl p-4 sm:p-5 md:p-6 mx-auto shadow-md sm:shadow-lg border border-error/20"
+  >
+    <h2 class="text-error font-semibold text-base sm:text-lg md:text-xl mb-2 sm:mb-3">
+      Validation Errors
+    </h2>
+
+    <ul
+      class="flex flex-col text-error text-sm sm:text-base space-y-1 sm:space-y-2 wrap-break-word"
+    >
+      @for (error of validationErrors(); track $index) {
+        <li class="bg-error/10 px-3 py-2 rounded-md font-medium">
+          {{ error }}
+        </li>
+      }
+    </ul>
+  </div>
+}

@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { environment } from '../../environments/environment.development';
-import { User } from '../../types/user';
 import { tap } from 'rxjs';
-import { RegisterCreds } from '../../types/RegisterCreds';
+import { environment } from '../../environments/environment.development';
 import { LoginCreds } from '../../types/LoginCreds';
+import { RegisterCreds } from '../../types/RegisterCreds';
+import { User } from '../../types/user';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +16,7 @@ export class AccountService {
   baseUrl = environment.apiUrl;
 
   register(creds: RegisterCreds) {
-    return this.http.post<User>(this.baseUrl + '/account/register', creds).pipe(
+    return this.http.post<User>(this.baseUrl + 'account/register', creds).pipe(
       tap(user => {
         if (user) {
           this.setCurrentUser(user);
@@ -27,7 +27,7 @@ export class AccountService {
   }
 
   login(creds: LoginCreds) {
-    return this.http.post<User>(this.baseUrl + '/account/login', creds).pipe(
+    return this.http.post<User>(this.baseUrl + 'account/login', creds).pipe(
       tap(user => {
         if (user) {
           this.setCurrentUser(user);

@@ -1,5 +1,5 @@
-import { Observable, of } from 'rxjs';
 import { inject, Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
 import { AccountService } from './account.service';
 
 @Injectable({

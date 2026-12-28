@@ -1,6 +1,6 @@
 import { AccountService } from './../../../core/services/account.service';
 import { ToastService } from './../../../core/services/toast.service';
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RegisterCreds } from '../../../types/RegisterCreds';
 import { User } from '../../../types/user';
@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
   selector: 'app-register',
   imports: [FormsModule],
   templateUrl: './register.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './register.css',
 })
 export class Register {

@@ -1,59 +1,43 @@
-# DatingApp
+# Link Up
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+The web client for a dating app. Members register or sign in, browse other members, open a profile with their photos, and send messages. It is an Angular single-page app that talks to the Dating-App-API for accounts, members and messages.
 
-## Development server
+## What is in it
 
-To start a local development server, run:
+- **Accounts** - register and sign in against the API, with the signed-in member kept in `localStorage` and restored on reload, plus a route guard on the member pages.
+- **Members** - a member list with filters, and a detail page per member with their photos.
+- **Lists** - the members you have liked.
+- **Messages** - the conversation view.
+- **Errors** - an interceptor turns API failures into a toast or a full error page, and there are deliberate error routes for testing.
 
-```bash
-ng serve
-```
+## Run it
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+You need the API running; the development build points at `https://localhost:5001/api/`.
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Build for production with `npm run build`; the output lands in `dist/Dating-App/browser`.
+
+### Run it with Docker
 
 ```bash
-ng generate --help
+docker compose up
 ```
 
-## Building
-
-To build the project run:
+That builds the app and serves it on <http://localhost:8080>. The production build calls the API on a relative `api/` path, and nginx proxies that to `API_URL`, so point it at your API:
 
 ```bash
-ng build
+API_URL=http://localhost:5001/api/ docker compose up
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Or put it in a `.env` file next to `docker-compose.yml` (see `.env.example`). Unknown paths fall through to `index.html`, so Angular's client-side routes work on a refresh.
 
-## Running unit tests
+## Built with
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Angular with standalone components, signals and the new control flow, built by `@angular/build`
+- Angular Router with view transitions, and a functional HTTP interceptor for errors
+- Tailwind CSS with daisyUI for the styling
+- Vitest for unit tests

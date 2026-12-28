@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-member-detailed',
   imports: [],
   templateUrl: './member-detailed.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './member-detailed.css',
 })
 export class MemberDetailed {

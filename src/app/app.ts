@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterOutlet } from "@angular/router";
 import { Nav } from "../layouts/nav/nav";
 
@@ -6,6 +6,7 @@ import { Nav } from "../layouts/nav/nav";
   selector: 'app-root',
   imports: [Nav, RouterOutlet],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css'
 })
 export class App {

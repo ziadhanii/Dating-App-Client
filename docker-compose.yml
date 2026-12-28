@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Where the API lives. The app calls `api/`, which nginx proxies here.
+      API_URL: ${API_URL:-http://localhost:5001/api/}

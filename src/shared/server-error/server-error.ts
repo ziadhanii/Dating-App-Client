@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiError } from '../../types/ApiError';
 
@@ -6,6 +6,7 @@ import { ApiError } from '../../types/ApiError';
   selector: 'app-server-error',
   imports: [],
   templateUrl: './server-error.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './server-error.css'
 })
 export class ServerError {

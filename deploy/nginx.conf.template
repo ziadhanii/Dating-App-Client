@@ -1,0 +1,20 @@
+server {
+    listen 8080;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # The app calls the API on a relative `api/` path.
+    location /api/ {
+        proxy_pass ${API_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Client-side routing: unknown paths are Angular routes, not 404s.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

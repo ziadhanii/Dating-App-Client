@@ -1,5 +1,7 @@
 # Link Up
 
+**Live demo:** https://ziadhanii.github.io/Dating-App-Client/
+
 The web client for a dating app. Members register or sign in, browse other members, open a profile with their photos, and send messages. It is an Angular single-page app that talks to the Dating-App-API for accounts, members and messages.
 
 ## What is in it

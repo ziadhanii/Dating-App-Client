@@ -12,6 +12,14 @@ The web client for a dating app. Members register or sign in, browse other membe
 - **Messages** - the conversation view.
 - **Errors** - an interceptor turns API failures into a toast or a full error page, and there are deliberate error routes for testing.
 
+## Screenshots
+
+The app, annotated. Images live in `docs/screenshots`.
+
+| | |
+|:--:|:--:|
+| <img src="docs/screenshots/landing-page.png" alt="Sign in from the header, or register below to create an account." width="420"> | <img src="docs/screenshots/sign-up-dialog.png" alt="Sign up asks for a display name, email and password; Register stays disabled until all three are filled." width="420"> |
+
 ## Run it
 
 You need the API running; the development build points at `https://localhost:5001/api/`.

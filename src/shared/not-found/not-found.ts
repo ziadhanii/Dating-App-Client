@@ -5,7 +5,7 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
   selector: 'app-not-found',
   imports: [],
   templateUrl: './not-found.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './not-found.css'
 })
 export class NotFound {

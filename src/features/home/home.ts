@@ -5,7 +5,7 @@ import { Register } from "../account/register/register";
   selector: 'app-home',
   imports: [Register],
   templateUrl: './home.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './home.css',
 })
 export class Home {

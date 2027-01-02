@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
   selector: 'app-register',
   imports: [FormsModule],
   templateUrl: './register.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './register.css',
 })
 export class Register {

@@ -1,30 +1,31 @@
 import { ToastService } from './../../core/services/toast.service';
 
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AccountService } from '../../core/services/account.service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { LoginCreds } from '../../types/LoginCreds';
 
 @Component({
   selector: 'app-nav',
   imports: [FormsModule, RouterLink, RouterLinkActive],
   templateUrl: './nav.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './nav.css',
 })
 export class Nav {
   protected accountService = inject(AccountService);
   private toastService = inject(ToastService);
   private router = inject(Router);
-  protected creds: any = {};
-  protected mobileMenuOpen = false;
+  protected creds = {} as LoginCreds;
+  protected readonly mobileMenuOpen = signal(false);
 
   login() {
     this.accountService.login(this.creds).subscribe({
       next: (response) => {
         this.router.navigateByUrl('/members');
         this.toastService.success(`Welcome back , ${response.displayName}`);
-        this.creds = {};
+        this.creds = {} as LoginCreds;
       },
       error: (error) => {
         console.error('Login failed', error);
@@ -40,6 +41,6 @@ export class Nav {
   }
 
   toggleMobileMenu() {
-    this.mobileMenuOpen = !this.mobileMenuOpen;
+    this.mobileMenuOpen.update((open) => !open);
   }
 }

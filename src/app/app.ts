@@ -6,7 +6,7 @@ import { Nav } from "../layouts/nav/nav";
   selector: 'app-root',
   imports: [Nav, RouterOutlet],
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.css'
 })
 export class App {

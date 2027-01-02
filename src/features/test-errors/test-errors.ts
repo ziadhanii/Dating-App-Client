@@ -6,7 +6,7 @@ import { environment } from '../../environments/environment';
   selector: 'app-test-errors',
   imports: [],
   templateUrl: './test-errors.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './test-errors.css'
 })
 export class TestErrors {

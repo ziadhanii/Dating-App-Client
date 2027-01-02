@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiError } from '../../types/ApiError';
 
@@ -6,14 +6,14 @@ import { ApiError } from '../../types/ApiError';
   selector: 'app-server-error',
   imports: [],
   templateUrl: './server-error.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './server-error.css'
 })
 export class ServerError {
   protected error: ApiError;
   private router = inject(Router);
 
-  protected showDetails = false;
+  protected readonly showDetails = signal(false);
 
   constructor() {
     const navigation = this.router.currentNavigation();
@@ -21,7 +21,7 @@ export class ServerError {
   }
 
   detailsToggle() {
-    this.showDetails = !this.showDetails;
+    this.showDetails.update((shown) => !shown);
   }
 
 }
